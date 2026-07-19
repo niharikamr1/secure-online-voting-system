@@ -21,3 +21,9 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Local scratch API requests (contains test tokens/credentials)
+api-tests.http
+
+# Docs (kept local only)
+docs/

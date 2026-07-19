@@ -1,3 +1,9 @@
+
+
+
+
+
+
 -- =============================================================================
 -- Secure Online Voting System — Database Schema
 -- =============================================================================
@@ -56,7 +62,10 @@ CREATE TABLE constituency (
     constituency_id   BIGSERIAL    PRIMARY KEY,
     constituency_name VARCHAR(255) NOT NULL,
     state             VARCHAR(100) NOT NULL,
-    created_at        TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at        TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT uq_constituency_name_state
+        UNIQUE (constituency_name, state)
 );
 
 
@@ -237,7 +246,9 @@ CREATE TABLE auditlog (
             'LOGOUT',
             'VOTE_CAST',
             'ELECTION_CREATED',
-            'RESULT_PUBLISHED'
+            'ELECTION_OPENED',
+            'ELECTION_CLOSED',
+            'RESULTS_PUBLISHED'
         ))
 );
 
