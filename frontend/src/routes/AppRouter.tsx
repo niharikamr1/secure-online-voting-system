@@ -6,6 +6,7 @@ import AdminLayout from '@/layouts/AdminLayout'
 import VoterLayout from '@/layouts/VoterLayout'
 
 // ── Public pages (shells — implemented in Phase 2) ────────────────────────────
+import LandingPage from '@/pages/public/LandingPage'
 import LoginPage from '@/pages/public/LoginPage'
 import ActivateAccountPage from '@/pages/public/ActivateAccountPage'
 
@@ -33,6 +34,8 @@ export default function AppRouter() {
 
         {/* ── Public ────────────────────────────────────────────────────── */}
         <Route element={<GuestRoute />}>
+          {/* Landing page has its own navbar/footer, so it sits outside PublicLayout */}
+          <Route path="/" element={<LandingPage />} />
           <Route element={<PublicLayout />}>
             <Route path="/login"    element={<LoginPage />} />
             <Route path="/activate" element={<ActivateAccountPage />} />
@@ -65,7 +68,6 @@ export default function AppRouter() {
         </Route>
 
         {/* ── Fallback ───────────────────────────────────────────────────── */}
-        <Route path="/"  element={<Navigate to="/login" replace />} />
         <Route path="*"  element={<Navigate to="/login" replace />} />
 
       </Routes>

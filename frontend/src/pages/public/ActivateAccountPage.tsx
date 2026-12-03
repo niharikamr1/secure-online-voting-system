@@ -4,9 +4,10 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Link, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
-import { Loader2, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, Loader2, ShieldCheck } from 'lucide-react'
 import { authService } from '@/api/services/authService'
 import { ROUTES } from '@/constants'
+import { PasswordInput } from '@/components/common'
 
 // ── Validation ────────────────────────────────────────────────────────────────
 
@@ -75,19 +76,34 @@ export default function ActivateAccountPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#c7d2fe] to-[#eef2ff] px-4 py-8">
+    <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-br from-[#c7d2fe] to-[#eef2ff] px-4 pb-8 pt-16 sm:py-8">
+
+      {/* ── Back to the landing page ───────────────────────────────────────── */}
+      <Link
+        to={ROUTES.HOME}
+        className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium text-indigo-700
+          transition-colors hover:text-indigo-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:left-8 sm:top-6"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        Back to home
+      </Link>
+
       <div className="w-full max-w-[480px] animate-fade-in">
 
-        {/* ── Branding ──────────────────────────────────────────────────────── */}
+        {/* ── Branding (click → landing page) ────────────────────────────────── */}
         <div className="mb-8 text-center">
-          <div className="mb-5 flex justify-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1a1748] to-[#3730a3] shadow-lg">
+          <Link
+            to={ROUTES.HOME}
+            title="Go to home page"
+            className="group inline-flex flex-col items-center rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          >
+            <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1a1748] to-[#3730a3] shadow-lg transition-transform group-hover:scale-105">
               <ShieldCheck className="h-7 w-7 text-white" aria-hidden="true" />
             </div>
-          </div>
-          <h1 className="text-[1.75rem] font-bold leading-tight tracking-tight text-slate-900">
-            Activate Your Account
-          </h1>
+            <h1 className="text-[1.75rem] font-bold leading-tight tracking-tight text-slate-900">
+              Secure Online Voting System
+            </h1>
+          </Link>
           <p className="mt-2 text-sm text-indigo-500">
             Set up your password to access the voter portal
           </p>
@@ -144,9 +160,8 @@ export default function ActivateAccountPage() {
               <label htmlFor="password" className="mb-2 block text-sm font-medium text-slate-700">
                 New Password
               </label>
-              <input
+              <PasswordInput
                 id="password"
-                type="password"
                 autoComplete="new-password"
                 placeholder="Create a strong password"
                 {...register('password')}
@@ -168,9 +183,8 @@ export default function ActivateAccountPage() {
               <label htmlFor="confirmPassword" className="mb-2 block text-sm font-medium text-slate-700">
                 Confirm Password
               </label>
-              <input
+              <PasswordInput
                 id="confirmPassword"
-                type="password"
                 autoComplete="new-password"
                 placeholder="Re-enter your password"
                 {...register('confirmPassword')}

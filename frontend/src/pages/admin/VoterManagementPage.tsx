@@ -19,6 +19,7 @@ import {
   Card,
   EmptyState,
   ErrorBanner,
+  PasswordInput,
   Spinner,
 } from '@/components/common'
 import { cn } from '@/utils/cn'
@@ -381,9 +382,9 @@ function CreateVoterForm({ constituencies, onSuccess, onCancel }: CreateFormProp
             <label htmlFor="aadhaarNumber" className={labelClass}>
               Aadhaar Number
             </label>
-            <input
+            <PasswordInput
               id="aadhaarNumber"
-              type="password"
+              toggleLabel="Aadhaar number"
               inputMode="numeric"
               placeholder="12-digit number"
               autoComplete="off"

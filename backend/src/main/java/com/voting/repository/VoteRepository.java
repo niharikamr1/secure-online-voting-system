@@ -11,6 +11,8 @@ public interface VoteRepository extends JpaRepository<Vote, Long> {
 
     long countByElection_ElectionId(Long electionId);
 
+    boolean existsByCandidate_CandidateId(Long candidateId);
+
     @Query("SELECT v.candidate.candidateId, COUNT(v) FROM Vote v " +
            "WHERE v.election.electionId = :electionId " +
            "GROUP BY v.candidate.candidateId")

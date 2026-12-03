@@ -11,6 +11,7 @@ import com.voting.enums.ElectionStatus;
 import com.voting.exception.ConstituencyNotFoundException;
 import com.voting.exception.DuplicateAadhaarException;
 import com.voting.exception.DuplicateEmailException;
+import com.voting.exception.DuplicateVoterIdException;
 import com.voting.exception.ElectionNotFoundException;
 import com.voting.exception.ParticipationRecordNotFoundException;
 import com.voting.exception.VoterNotFoundException;
@@ -114,6 +115,11 @@ public class VoterService {
 
     @Transactional
     public void createVoter(CreateVoterRequest request) {
+        // voter_id is a manually assigned key, so save() would silently UPDATE an existing voter
+        if (voterRepository.existsById(request.getVoterId())) {
+            throw new DuplicateVoterIdException("Voter ID already registered: " + request.getVoterId());
+        }
+
         var constituency = constituencyRepository.findById(request.getConstituencyId())
                 .orElseThrow(() -> new ConstituencyNotFoundException(
                         "Constituency not found: " + request.getConstituencyId()));

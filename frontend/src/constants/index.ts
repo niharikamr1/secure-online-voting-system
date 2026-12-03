@@ -27,6 +27,7 @@ export const API = {
 
 /** Client-side route paths — keep in sync with AppRouter. */
 export const ROUTES = {
+  HOME:     '/',
   LOGIN:    '/login',
   ACTIVATE: '/activate',
   ADMIN: {

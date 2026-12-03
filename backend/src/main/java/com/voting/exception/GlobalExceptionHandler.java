@@ -55,6 +55,11 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.CONFLICT, ex.getMessage(), "DUPLICATE_EMAIL");
     }
 
+    @ExceptionHandler(DuplicateVoterIdException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateVoterId(DuplicateVoterIdException ex) {
+        return build(HttpStatus.CONFLICT, ex.getMessage(), "DUPLICATE_VOTER_ID");
+    }
+
     @ExceptionHandler(DuplicateAadhaarException.class)
     public ResponseEntity<ErrorResponse> handleDuplicateAadhaar(DuplicateAadhaarException ex) {
         return build(HttpStatus.CONFLICT, ex.getMessage(), "DUPLICATE_AADHAAR");
@@ -92,6 +97,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DuplicateCandidateException.class)
     public ResponseEntity<ErrorResponse> handleDuplicateCandidate(DuplicateCandidateException ex) {
         return build(HttpStatus.CONFLICT, ex.getMessage(), "DUPLICATE_CANDIDATE");
+    }
+
+    @ExceptionHandler(CandidateHasVotesException.class)
+    public ResponseEntity<ErrorResponse> handleCandidateHasVotes(CandidateHasVotesException ex) {
+        return build(HttpStatus.CONFLICT, ex.getMessage(), "CANDIDATE_HAS_VOTES");
     }
 
     @ExceptionHandler(DuplicateConstituencyException.class)

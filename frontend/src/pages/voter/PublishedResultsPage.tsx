@@ -83,7 +83,7 @@ export default function PublishedResultsPage() {
         {!isLoading && !fetchError && published.length === 0 && (
           <div className="py-12">
             <EmptyState
-              icon={Trophy}
+              icon={<Trophy className="h-12 w-12" aria-hidden="true" />}
               title="No results published yet"
               description="Election results will appear here once the election authority publishes them."
             />

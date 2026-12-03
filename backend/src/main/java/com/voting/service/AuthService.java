@@ -125,7 +125,9 @@ public class AuthService {
                 .build());
     }
 
-    @Transactional
+    // Failed-login bookkeeping (attempt counter, lock time, LOGIN_FAILED / ACCOUNT_LOCKED audit rows)
+    // is saved before these exceptions are thrown, so they must commit instead of rolling back.
+    @Transactional(noRollbackFor = {InvalidCredentialsException.class, AccountLockedException.class})
     public LoginResponse login(LoginRequest request, String ipAddress) {
         if (!"VOTER".equals(request.getUserType()) && !"ADMIN".equals(request.getUserType())) {
             throw new InvalidUserTypeException("Invalid user type: " + request.getUserType());

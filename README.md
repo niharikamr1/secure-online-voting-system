@@ -2,7 +2,7 @@
 
 A full-stack digital election platform with Aadhaar–Voter ID verification, constituency-based voting, and JWT-secured role-based access for Admins and Voters.
 
-> Academic / portfolio project — simulates identity verification and election workflows. Not intended for production government elections.
+(simulates identity verification and election workflows. Not intended for production government elections.)
 
 ## Features
 
@@ -76,7 +76,7 @@ npm install
 npm run dev
 ```
 
-The app runs on `http://localhost:5173`.
+The app runs on `http://localhost:3000`.
 
 ## Security Measures
 

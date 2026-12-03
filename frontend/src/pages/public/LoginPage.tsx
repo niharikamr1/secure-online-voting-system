@@ -2,13 +2,14 @@
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
-import { ShieldCheck, Loader2 } from 'lucide-react'
+import { ArrowLeft, ShieldCheck, Loader2 } from 'lucide-react'
 import { authService } from '@/api/services/authService'
 import useAuthStore from '@/store/authStore'
 import { decodeTokenPayload } from '@/utils/token'
 import { ROUTES } from '@/constants'
+import { PasswordInput } from '@/components/common'
 import type { UserRole, AuthUser } from '@/types/auth.types'
 
 // ── Validation schema — unchanged ─────────────────────────────────────────────
@@ -83,19 +84,34 @@ export default function LoginPage() {
   // ── Render ──────────────────────────────────────────────────────────────────
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#1a1748] to-[#3730a3] px-4 py-8">
+    <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-br from-[#1a1748] to-[#3730a3] px-4 pb-8 pt-16 sm:py-8">
+
+      {/* ── Back to the landing page ───────────────────────────────────────── */}
+      <Link
+        to={ROUTES.HOME}
+        className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium text-indigo-200
+          transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:left-8 sm:top-6"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        Back to home
+      </Link>
+
       <div className="w-full max-w-[480px] animate-fade-in">
 
-        {/* ── Branding ──────────────────────────────────────────────────────── */}
+        {/* ── Branding (click → landing page) ────────────────────────────────── */}
         <div className="mb-8 text-center">
-          <div className="mb-5 flex justify-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-lg">
+          <Link
+            to={ROUTES.HOME}
+            title="Go to home page"
+            className="group inline-flex flex-col items-center rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-lg transition-transform group-hover:scale-105">
               <ShieldCheck className="h-7 w-7 text-[#3730a3]" aria-hidden="true" />
             </div>
-          </div>
-          <h1 className="text-[1.75rem] font-bold leading-tight tracking-tight text-white">
-            Secure Election
-          </h1>
+            <h1 className="text-[1.75rem] font-bold leading-tight tracking-tight text-white">
+              Secure Online Voting System
+            </h1>
+          </Link>
           <p className="mt-2 text-sm text-indigo-200">Sign in to continue securely</p>
         </div>
 
@@ -151,9 +167,8 @@ export default function LoginPage() {
               <label htmlFor="password" className="mb-2 block text-sm font-medium text-slate-700">
                 Password
               </label>
-              <input
+              <PasswordInput
                 id="password"
-                type="password"
                 autoComplete="current-password"
                 placeholder="Enter your password"
                 {...register('password')}

@@ -5,6 +5,7 @@ import com.voting.dto.response.CandidateCreatedResponse;
 import com.voting.dto.response.CandidateResponse;
 import com.voting.entity.Candidate;
 import com.voting.enums.ElectionStatus;
+import com.voting.exception.CandidateHasVotesException;
 import com.voting.exception.CandidateNotFoundException;
 import com.voting.exception.ConstituencyNotFoundException;
 import com.voting.exception.DuplicateCandidateException;
@@ -13,6 +14,7 @@ import com.voting.exception.InvalidElectionStatusException;
 import com.voting.repository.CandidateRepository;
 import com.voting.repository.ConstituencyRepository;
 import com.voting.repository.ElectionRepository;
+import com.voting.repository.VoteRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,13 +26,16 @@ public class CandidateService {
     private final ElectionRepository electionRepository;
     private final ConstituencyRepository constituencyRepository;
     private final CandidateRepository candidateRepository;
+    private final VoteRepository voteRepository;
 
     public CandidateService(ElectionRepository electionRepository,
                             ConstituencyRepository constituencyRepository,
-                            CandidateRepository candidateRepository) {
+                            CandidateRepository candidateRepository,
+                            VoteRepository voteRepository) {
         this.electionRepository = electionRepository;
         this.constituencyRepository = constituencyRepository;
         this.candidateRepository = candidateRepository;
+        this.voteRepository = voteRepository;
     }
 
     @Transactional
@@ -101,6 +106,10 @@ public class CandidateService {
         if (candidate.getElection().getStatus() == ElectionStatus.PUBLISHED) {
             throw new InvalidElectionStatusException(
                     "Cannot delete a candidate from a published election");
+        }
+
+        if (voteRepository.existsByCandidate_CandidateId(candidateId)) {
+            throw new CandidateHasVotesException("Candidate has votes and cannot be deleted");
         }
 
         candidateRepository.delete(candidate);
